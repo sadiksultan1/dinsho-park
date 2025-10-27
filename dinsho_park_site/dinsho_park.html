@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="om">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DINSHO PARK</title>
+  <style>
+    /* ==============================
+   Global
+============================== */
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, 'Helvetica Neue', Arial;
+  line-height: 1.4;
+  color: #222;
+  
+}
+
+/* ==============================
+   Header
+============================== */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: rgba(0,0,0,0.7);
+  position: fixed;
+  top:0; left:0; right:0;
+  z-index: 50;
+}
+header .brand {
+  font-weight: 800;
+  color: #fff;
+  font-size: 20px;
+}
+header nav a {
+  color: #fff;
+  margin-left: 12px;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+header nav a:hover { background: rgba(255,255,255,0.08); }
+
+/* ==============================
+   Hero / Video
+============================== */
+.hero {
+  height: 60vh;
+  min-height: 360px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  overflow: hidden;
+}
+.hero video {
+  position: absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.hero .overlay {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  padding: 20px;
+  max-width: 900px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px;
+}
+.hero h1 { font-size: 40px; margin-bottom: 8px; letter-spacing:1px; }
+.hero p { opacity:0.95; margin-bottom:12px; }
+.hero .cta {
+  display: inline-block;
+  background: linear-gradient(45deg,#008cff,#00ffa3);
+  padding:10px 16px;
+  border-radius:8px;
+  color:#fff;
+  text-decoration:none;
+  transition:0.3s;
+}
+.hero .cta:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #00ffa3;
+}
+
+/* ==============================
+   Sections
+============================== */
+main { padding-top: 88px; }
+section { padding:30px 18px; }
+.container { max-width:1100px; margin:0 auto; }
+
+/* ==============================
+   Gallery
+============================== */
+.gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.gallery img {
+  width:100%; height:200px;
+  object-fit: cover;
+  border-radius:8px;
+}
+
+/* ==============================
+   Services Cards
+============================== */
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.card {
+  background:#fff;
+  border-radius:10px;
+  padding:16px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* ==============================
+   About
+============================== */
+.about p { margin-bottom:10px; }
+
+/* ==============================
+   Forms
+============================== */
+form {
+  background:#fff;
+  padding:18px;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+input, textarea {
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+  border:1px solid #ddd;
+  border-radius:8px;
+}
+button {
+  background: linear-gradient(45deg,#008cff,#00ffa3);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:0.3s;
+}
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #00ffa3;
+}
+
+/* ==============================
+   Auth Section
+============================== */
+.auth-container { max-width:500px; margin:40px auto; padding:20px; }
+.auth-buttons { display:flex; gap:12px; margin-bottom:16px; justify-content:center; }
+.auth-buttons button { flex:1; }
+.auth-box { margin-top:12px; }
+.auth-message { margin-top:12px; text-align:center; font-weight:600; color:#222; }
+.logout-container { margin-top:18px; text-align:center; }
+.logout-container button { background:#ff4b4b; }
+
+/* ==============================
+   Small pages / utils
+============================== */
+.hidden { display:none; }
+
+/* ==============================
+   Footer
+============================== */
+footer {
+  background:#111;
+  color:#ddd;
+  padding:20px;
+  text-align:center;
+  margin-top:40px;
+}
+
+/* ==============================
+   Responsive
+============================== */
+@media(max-width:900px){
+  .cards, .gallery { grid-template-columns:repeat(2,1fr); }
+  .hero h1 { font-size:28px; }
+}
+@media(max-width:600px){
+  .cards, .gallery { grid-template-columns:1fr; }
+  .hero { height:45vh; }
+  .auth-buttons { flex-direction:column; }
+}
+
+
+
+
+
+
+.hidden { display:none; }
+.page { padding-top:88px; }
+.hero video { width:100%; height:60vh; object-fit:cover; }
+.hero .overlay { position:relative; z-index:2; padding:20px; background:rgba(0,0,0,0.3); border-radius:10px; color:#fff; }
+
+
+
+
+  </style>
+</head>
+<body>
+  
+<header>
+  <div class="brand">DINSHO PARK</div>
+  <nav>
+    <a href="#" data-link="home">Home</a>
+    <a href="#" data-link="visit">Visit Park</a>
+    <a href="#" data-link="services">Services</a>
+    <a href="#" data-link="about">About</a>
+    <a href="#" data-link="info">Info Form</a>
+    <a href="#" data-link="auth">Sign In / Sign Up</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="page">
+    <div class="hero">
+      <video id="bgVideo" autoplay muted loop playsinline>
+        <source src="videos/ff2.mp4" type="video/mp4">
+      </video>
+      <div class="overlay container">
+        <h1>DINSHO PARK</h1>
+        <p>Akka beekamtii ta'ee — bakka aadaa, lafa bareedaa fi hawwiin wal argu.</p>
+        <a class="cta" id="visitBtn">Visit Park</a>
+      </div>
+    </div>
+    <div class="container">
+      <h2>Vediyo wal jijjiru (4 vediyo)</h2>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button data-video="videos/dd1.mp4">Video 1</button>
+        <button data-video="videos/ff2.mp4">Video 2</button>
+        <button data-video="videos/wo1.mp4">Video 3</button>
+        <button data-video="videos/ff2.mp4">Video 4</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit" class="page hidden">
+    <div class="container">
+      <h2>Wa'ee Dinsho Park</h2>
+      <div class="gallery">
+        <img src="images/s2.jpg" alt="">
+        <img src="images/s4.jpg" alt="">
+        <img src="images/s5.jpg" alt="">
+        <img src="images/s6.jpg" alt="">
+        <img src="images/s8.jpg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="page hidden">
+    <div class="container">
+      <h2>Services</h2>
+      <div class="cards">
+        <div class="card"><h4>Tiyyaaraa fi Guide</h4><p>Guide local argachuuf ni danda'ama.</p></div>
+        <div class="card"><h4>Camping</h4><p>Iddoo ciisichaa fi teessoo qopheessineerra.</p></div>
+        <div class="card"><h4>Transportation</h4><p>Bus fi car hire ni kennina.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="page hidden">
+    <div class="container about">
+      <h2>About Dinsho Park</h2>
+      <p>Seenaa, bosona, fi aadaa bakka hedduu walitti qabu.</p>
+    </div>
+  </section>
+
+  <!-- INFO FORM -->
+  <section id="info" class="page hidden">
+    <div class="container">
+      <form id="infoForm">
+        <input type="text" id="name" placeholder="Maqaa" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <textarea id="message" placeholder="Ergaa" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- AUTH -->
+  <section id="auth" class="page hidden">
+    <div class="container auth-container">
+      <div class="auth-buttons">
+        <button id="showSignup">Sign Up</button>
+        <button id="showSignin">Sign In</button>
+      </div>
+      <div id="signupBox" class="auth-box hidden">
+        <form id="signupForm">
+          <input type="text" id="signupName" placeholder="Maqaa" required>
+          <input type="email" id="signupEmail" placeholder="Email" required>
+          <input type="password" id="signupPassword" placeholder="Password" required>
+          <button type="submit">Sign Up</button>
+        </form>
+      </div>
+      <div id="signinBox" class="auth-box hidden">
+        <form id="signinForm">
+          <input type="email" id="signinEmail" placeholder="Email" required>
+          <input type="password" id="signinPassword" placeholder="Password" required>
+          <button type="submit">Sign In</button>
+        </form>
+      </div>
+      <div id="authMessage" class="auth-message"></div>
+      <div class="logout-container">
+        <button id="logoutBtn" class="hidden">Logout</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIRM -->
+  <section id="confirm" class="page hidden">
+    <div class="container">
+      <h2>Galata!</h2>
+      <p>Ergaa fi weellisaa irra deddeebi'ee siif galateeffanna.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>© 2025 DINSHO PARK — All rights reserved</div>
+</footer>
+
+
+<script type="module">
+  /* ==============================
+     🔹 Firebase Setup
+     ============================== */
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDGEwsJtt5caDuu5pbtV0rW62B8O5LyUcw",
+    authDomain: "dinsho-park.firebaseapp.com",
+    projectId: "dinsho-park",
+    storageBucket: "dinsho-park.appspot.com",
+    messagingSenderId: "1060169850677",
+    appId: "1:1060169850677:web:8906af332315d7da52367c"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  /* ==============================
+     🔹 Page Navigation
+     ============================== */
+  const links = document.querySelectorAll('nav a');
+  const pages = document.querySelectorAll('.page');
+
+  function showPage(id) {
+    pages.forEach(p => p.id === id ? p.classList.remove('hidden') : p.classList.add('hidden'));
+    window.scrollTo(0, 0);
+  }
+
+  links.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const targetId = link.dataset.link || (link.id === 'visitBtn' ? 'visit' : null);
+      if(targetId) showPage(targetId);
+    });
+  });
+
+  // Hero Visit Button
+  const visitBtn = document.getElementById('visitBtn');
+  if (visitBtn) visitBtn.addEventListener('click', () => showPage('visit'));
+
+  /* ==============================
+     🔹 Background Video Switcher
+     ============================== */
+  const bgVideo = document.getElementById('bgVideo');
+  document.querySelectorAll('[data-video]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(bgVideo) {
+        bgVideo.src = btn.dataset.video;
+        bgVideo.play();
+      }
+    });
+  });
+
+  /* ==============================
+     🔹 Auth UI Toggles
+     ============================== */
+  const showSignup = document.getElementById('showSignup');
+  const showSignin = document.getElementById('showSignin');
+  const signupBox = document.getElementById('signupBox');
+  const signinBox = document.getElementById('signinBox');
+  const authMessage = document.getElementById('authMessage');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  if(showSignup) showSignup.addEventListener('click', () => {
+    signupBox.classList.toggle('hidden');
+    signinBox.classList.add('hidden');
+  });
+
+  if(showSignin) showSignin.addEventListener('click', () => {
+    signinBox.classList.toggle('hidden');
+    signupBox.classList.add('hidden');
+  });
+
+  /* ==============================
+     🔹 Sign Up Form
+     ============================== */
+  const signupForm = document.getElementById('signupForm');
+  if(signupForm) signupForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('signupName').value;
+    const email = document.getElementById('signupEmail').value;
+    const password = document.getElementById('signupPassword').value;
+
+    try {
+      const userCred = await createUserWithEmailAndPassword(auth, email, password);
+      await addDoc(collection(db, 'users'), { uid: userCred.user.uid, name, email, createdAt: new Date() });
+      authMessage.innerText = '✅ Account created successfully!';
+      showPage('home');
+    } catch (err) {
+      authMessage.innerText = '❌ ' + err.message;
+    }
+  });
+
+  /* ==============================
+     🔹 Sign In Form
+     ============================== */
+  const signinForm = document.getElementById('signinForm');
+  if(signinForm) signinForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('signinEmail').value;
+    const password = document.getElementById('signinPassword').value;
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      authMessage.innerText = '✅ Login successful!';
+      logoutBtn.classList.remove('hidden');
+      showPage('home');
+    } catch (err) {
+      authMessage.innerText = '❌ ' + err.message;
+    }
+  });
+
+  /* ==============================
+     🔹 Logout
+     ============================== */
+  if(logoutBtn) logoutBtn.addEventListener('click', async () => {
+    await signOut(auth);
+    authMessage.innerText = '👋 You logged out.';
+    logoutBtn.classList.add('hidden');
+  });
+
+  onAuthStateChanged(auth, user => {
+    if(user) logoutBtn.classList.remove('hidden');
+    else logoutBtn.classList.add('hidden');
+  });
+
+  /* ==============================
+     🔹 Info Forms
+     ============================== */
+  const infoForm = document.getElementById("infoForm");
+  if(infoForm) infoForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      await addDoc(collection(db, "visitorInfo"), {
+        name: infoForm.name.value,
+        email: infoForm.email.value,
+        message: infoForm.message.value,
+        timestamp: new Date()
+      });
+      alert("✅ Galatoomi! Odeeffannoo kee nuuf ergite!");
+      infoForm.reset();
+    } catch (err) {
+      console.error(err);
+      alert("⚠️ Dogoggorri uumame. Itti yaali irra deebi’i.");
+    }
+  });
+
+  const infoForm2 = document.getElementById('infoForm2');
+  if(infoForm2) infoForm2.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('f_name').value;
+    const email = document.getElementById('f_email').value;
+    const address = document.getElementById('f_address').value;
+    const message = document.getElementById('f_message').value;
+    try {
+      await addDoc(collection(db, 'dinshoContacts'), { name, email, address, message, sentAt: new Date() });
+      showPage('confirm');
+    } catch (err) {
+      alert('❌ Error: ' + err.message);
+    }
+  });
+
+  /* ==============================
+     🔹 Default Page = Home
+     ============================== */
+  showPage('home');
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

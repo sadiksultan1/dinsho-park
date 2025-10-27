@@ -1,0 +1,1 @@
+Place 5 images here named img1.jpg .. img5.jpg
